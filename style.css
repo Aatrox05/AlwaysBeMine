@@ -1,0 +1,233 @@
+/* CSS Variables for the Palette */
+:root {
+    --bg-gradient-start: #ffdde1;
+    --bg-gradient-end: #ee9ca7;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --primary-color: #ff4d6d;
+    --primary-hover: #fae1dd;
+    --text-main: #590d22;
+    --text-sub: #800f2f;
+    --shadow-soft: 0 10px 25px rgba(255, 77, 109, 0.15);
+    --font-heading: 'Satisfy', cursive;
+    --font-body: 'Nunito', sans-serif;
+}
+
+/* Base Reset & Settings */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Prevent scrollbars during animations */
+    color: var(--text-main);
+}
+
+/* Background Decoration */
+.background-decor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.floating-heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    transform: rotate(45deg);
+    animation: floatUp 15s linear infinite;
+    bottom: -100px;
+}
+
+.floating-heart::before,
+.floating-heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+}
+
+.floating-heart::before { top: -10px; left: 0; }
+.floating-heart::after { top: 0; left: -10px; }
+
+/* Animation Delays/Positions for background hearts */
+.h1 { left: 10%; animation-duration: 8s; animation-delay: 0s; opacity: 0.3; }
+.h2 { left: 30%; animation-duration: 12s; animation-delay: 2s; opacity: 0.5; }
+.h3 { left: 70%; animation-duration: 10s; animation-delay: 4s; opacity: 0.4; }
+.h4 { left: 90%; animation-duration: 14s; animation-delay: 1s; opacity: 0.6; }
+.h5 { left: 50%; animation-duration: 18s; animation-delay: 3s; opacity: 0.2; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(45deg) scale(0.8); opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { transform: translateY(-120vh) rotate(45deg) scale(1.2); opacity: 0; }
+}
+
+/* Main Container */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 500px;
+    min-height: 400px;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: all 0.5s ease;
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.screen.active-screen {
+    display: flex;
+}
+
+/* Typography */
+.romantic-text {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.sub-text {
+    font-family: var(--font-body);
+    font-size: 1.2rem;
+    color: var(--text-sub);
+    margin-bottom: 30px;
+    font-weight: 300;
+}
+
+.big-question {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+/* Interactive Elements */
+.vibe-img {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    animation: bounce 2s infinite;
+}
+
+.cute-character {
+    font-size: 5rem;
+    margin-bottom: 30px;
+}
+
+/* Buttons */
+button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 12px 30px;
+    border-radius: 50px;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+    background: #e03e5c;
+}
+
+.buttons-group {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    /* ensure buttons container has space for absolute positioning shenanigans if needed */
+}
+
+/* Yes/No Buttons specific styles */
+.btn-success {
+    background: #4cc9f0;
+    color: white;
+    font-size: 1.2rem;
+    padding: 12px 40px;
+}
+.btn-success:hover {
+    background: #3db2d6;
+    transform: scale(1.05);
+}
+
+.btn-danger {
+    background: #ffb7b2;
+    color: #590d22;
+    /* Position relative to allow movement logic */
+    position: relative; 
+    transition: all 0.2s ease;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.5s; }
+.delay-2 { animation-delay: 1.0s; }
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .romantic-text { font-size: 2.2rem; }
+    .big-question { font-size: 2.5rem; }
+    .container { width: 95%; padding: 20px; }
+    .buttons-group { flex-direction: column; gap: 15px; width: 100%; }
+    button { width: 100%; }
+}

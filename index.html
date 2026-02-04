@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <!-- Google Fonts for Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Satisfy&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Elements -->
+    <div class="background-decor">
+        <div class="floating-heart h1"></div>
+        <div class="floating-heart h2"></div>
+        <div class="floating-heart h3"></div>
+        <div class="floating-heart h4"></div>
+        <div class="floating-heart h5"></div>
+    </div>
+
+    <!-- Main Container -->
+    <main class="container">
+        
+        <!-- Screen 1: Intro -->
+        <section id="screen-1" class="screen active-screen">
+            <h1 class="romantic-text fade-in-up">Hi there...</h1>
+            <p class="sub-text fade-in-up delay-1">I have something to show you.</p>
+            <button class="btn-primary fade-in-up delay-2" onclick="nextScreen(2)">Begin</button>
+        </section>
+
+        <!-- Screen 2: Build up -->
+        <section id="screen-2" class="screen hidden">
+            <div class="image-placeholder vibe-img">✨</div>
+            <h2 class="romantic-text">It's common to meet people...</h2>
+            <p class="sub-text">But rare to meet someone who makes the world brighter.</p>
+            <button class="btn-primary" onclick="nextScreen(3)">Continue</button>
+        </section>
+
+        <!-- Screen 3: The Build up continues -->
+        <section id="screen-3" class="screen hidden">
+            <div class="image-placeholder vibe-img">🌹</div>
+            <h2 class="romantic-text">So I wanted to ask...</h2>
+            <p class="sub-text">In the most interactive way I know how so...</p>
+            <button class="btn-primary" onclick="nextScreen(4)">Ask me</button>
+        </section>
+
+        <!-- Screen 4: The Question -->
+        <section id="screen-4" class="screen hidden">
+            <h1 class="app-title big-question">Will you go out with me?</h1>
+            <div class="gif-container">
+                <!-- Placeholder for a cute gif, using CSS for now -->
+                <div class="cute-character">🥺</div>
+            </div>
+            <div class="buttons-group">
+                <button id="yes-btn" class="btn-success" onclick="nextScreen(5)">Yes!</button>
+                <button id="no-btn" class="btn-danger" onmouseover="dodgeNo()" onclick="handleNo()">No</button>
+            </div>
+        </section>
+
+        <!-- Screen 5: Success -->
+        <section id="screen-5" class="screen hidden">
+            <h1 class="romantic-text celebration-text">Yay! ❤️</h1>
+            <p class="sub-text">I knew you'd say yes! Can't wait.</p>
+            <div class="celebration-decor">🎉 💖 🍾</div>
+            <button class="btn-secondary" onclick="restart()">Replay</button>
+        </section>
+
+    </main>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
